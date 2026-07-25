@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}تسجيل الدخول - صيدلية كنان{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="text-center mb-4"><i class="bi bi-box-arrow-in-left"></i> تسجيل الدخول</h4>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" name="email" class="form-control" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">كلمة المرور</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">دخول</button>
+                </form>
+                <p class="text-center mt-3 mb-0">
+                    ليس لديك حساب؟ <a href="{{ url_for('register') }}">إنشاء حساب جديد</a>
+                </p>
+                <hr>
+                <p class="text-secondary small text-center mb-0">
+                    حساب المدير التجريبي: admin@pharmacy.com / Admin@123
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

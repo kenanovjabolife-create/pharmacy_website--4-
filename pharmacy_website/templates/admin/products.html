@@ -1,0 +1,58 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}إدارة المنتجات - صيدلية كنان{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-capsule"></i> إدارة المنتجات</h3>
+    <a href="{{ url_for('admin_add_product') }}" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> إضافة منتج جديد
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table align-middle table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>الاسم</th>
+                <th>التصنيف</th>
+                <th>السعر</th>
+                <th>المخزون</th>
+                <th>وصفة طبية</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category.name if product.category else '-' }}</td>
+                <td>{{ "%.2f"|format(product.price) }} {{ CURRENCY }}</td>
+                <td>
+                    {% if product.stock <= 5 %}
+                    <span class="badge bg-danger">{{ product.stock }}</span>
+                    {% else %}
+                    <span class="badge bg-success">{{ product.stock }}</span>
+                    {% endif %}
+                </td>
+                <td>{% if product.requires_prescription %}<i class="bi bi-check-circle text-warning"></i>{% else %}-{% endif %}</td>
+                <td>
+                    <a href="{{ url_for('admin_edit_product', product_id=product.id) }}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <form method="POST" action="{{ url_for('admin_delete_product', product_id=product.id) }}" class="d-inline"
+                          onsubmit="return confirm('هل أنت متأكد من حذف هذا المنتج؟');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center text-secondary py-4">لا توجد منتجات مضافة بعد</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

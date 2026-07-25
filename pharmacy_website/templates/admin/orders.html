@@ -1,0 +1,44 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}إدارة الطلبات - صيدلية كنان{% endblock %}
+
+{% block admin_content %}
+<h3 class="mb-4"><i class="bi bi-bag-check"></i> إدارة الطلبات</h3>
+
+<div class="table-responsive">
+    <table class="table align-middle table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>رقم الطلب</th>
+                <th>العميل</th>
+                <th>التاريخ</th>
+                <th>الإجمالي</th>
+                <th>العنوان</th>
+                <th>الحالة</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.customer.full_name }}<br><small class="text-secondary">{{ order.customer.email }}</small></td>
+                <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td class="fw-bold text-success">{{ "%.2f"|format(order.total_price) }} {{ CURRENCY }}</td>
+                <td>{{ order.address }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin_update_order_status', order_id=order.id) }}" class="d-flex">
+                        <select name="status" class="form-select form-select-sm">
+                            {% for status in ['قيد المعالجة', 'قيد التحضير', 'تم الشحن', 'تم التوصيل', 'ملغي'] %}
+                            <option value="{{ status }}" {% if order.status == status %}selected{% endif %}>{{ status }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-outline-success ms-1">تحديث</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center text-secondary py-4">لا توجد طلبات بعد</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

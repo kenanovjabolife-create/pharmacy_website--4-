@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}طلباتي - صيدلية كنان{% endblock %}
+
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-bag-check"></i> طلباتي</h3>
+
+{% if orders %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>رقم الطلب</th>
+                <th>التاريخ</th>
+                <th>الإجمالي</th>
+                <th>الحالة</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ "%.2f"|format(order.total_price) }} {{ CURRENCY }}</td>
+                <td><span class="badge bg-info text-dark">{{ order.status }}</span></td>
+                <td><a href="{{ url_for('order_confirmation', order_id=order.id) }}" class="btn btn-sm btn-outline-success">التفاصيل</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info text-center py-5">
+    <i class="bi bi-bag display-4 d-block mb-3"></i>
+    لا توجد طلبات سابقة
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}إنشاء حساب - صيدلية كنان{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="text-center mb-4"><i class="bi bi-person-plus"></i> إنشاء حساب جديد</h4>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" name="full_name" class="form-control" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">رقم الجوال</label>
+                        <input type="text" name="phone" class="form-control">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">كلمة المرور</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">تأكيد كلمة المرور</label>
+                            <input type="password" name="confirm_password" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">إنشاء الحساب</button>
+                </form>
+                <p class="text-center mt-3 mb-0">
+                    لديك حساب بالفعل؟ <a href="{{ url_for('login') }}">تسجيل الدخول</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

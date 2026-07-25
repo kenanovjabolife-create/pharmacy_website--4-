@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}تأكيد الطلب - صيدلية كنان{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <i class="bi bi-check-circle-fill display-1 text-success"></i>
+    <h3 class="mt-3">شكراً لك! تم استلام طلبك بنجاح</h3>
+    <p class="text-secondary">رقم الطلب: <strong>#{{ order.id }}</strong></p>
+    <p class="text-secondary">الحالة الحالية: <span class="badge bg-info text-dark">{{ order.status }}</span></p>
+
+    <div class="card shadow-sm mx-auto mt-4" style="max-width: 500px;">
+        <ul class="list-group list-group-flush text-start">
+            {% for item in order.items %}
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{{ item.product_name }} × {{ item.quantity }}</span>
+                <span>{{ "%.2f"|format(item.unit_price * item.quantity) }} {{ CURRENCY }}</span>
+            </li>
+            {% endfor %}
+            <li class="list-group-item d-flex justify-content-between fw-bold text-success">
+                <span>الإجمالي</span>
+                <span>{{ "%.2f"|format(order.total_price) }} {{ CURRENCY }}</span>
+            </li>
+        </ul>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="btn btn-success mt-4">
+        <i class="bi bi-house"></i> العودة للرئيسية
+    </a>
+</div>
+{% endblock %}

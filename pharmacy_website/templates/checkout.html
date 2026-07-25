@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}إتمام الطلب - صيدلية كنان{% endblock %}
+
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-credit-card"></i> إتمام الطلب</h3>
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="mb-3">بيانات التوصيل</h5>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">العنوان بالتفصيل</label>
+                        <textarea name="address" class="form-control" rows="3" placeholder="المدينة، الحي، الشارع، رقم المبنى..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-check-circle"></i> تأكيد الطلب
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light fw-bold">ملخص الطلب</div>
+            <ul class="list-group list-group-flush">
+                {% for entry in items %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ entry.product.name }} × {{ entry.quantity }}</span>
+                    <span>{{ "%.2f"|format(entry.subtotal) }} {{ CURRENCY }}</span>
+                </li>
+                {% endfor %}
+                <li class="list-group-item d-flex justify-content-between fw-bold text-success">
+                    <span>الإجمالي</span>
+                    <span>{{ "%.2f"|format(total) }} {{ CURRENCY }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
